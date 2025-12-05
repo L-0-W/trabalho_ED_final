@@ -111,4 +111,30 @@ public class Relatorios {
         }
         return sb.toString();
     }
+
+    private String temposInsercaoAVL(String ordem, int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+        for (int tamanho : TAMANHOS) {
+            long tempo = medirMediaNano(repeticoes, () -> {
+                AVL avl = new AVL();
+                if ("ordenado".equals(ordem)) {
+                    for (int i = 0; i < tamanho; i++) {
+                        avl.adicionar(i);
+                    }
+                } else if ("invertido".equals(ordem)) {
+                    for (int i = 0; i < tamanho; i++) {
+                        avl.adicionar(tamanho - i);
+                    }
+                } else {
+                    Random r = new Random();
+                    for (int i = 0; i < tamanho; i++) {
+                        avl.adicionar(r.nextInt(tamanho + 1));
+                    }
+                }
+            });
+            sb.append("\nInserção AVL ").append(ordem).append(" (")
+              .append(tamanho).append("): ").append(tempo).append("ns");
+        }
+        return sb.toString();
+    }
 }
