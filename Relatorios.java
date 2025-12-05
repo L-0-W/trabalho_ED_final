@@ -85,4 +85,30 @@ public class Relatorios {
         }
         return sb.toString();
     }
+
+    private String temposOrdenacao(String ordem, boolean merge, int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+        RelatorioVetor rv = new RelatorioVetor();
+
+        for (int tamanho : TAMANHOS) {
+            long tempo = medirMediaNano(repeticoes, () -> {
+                int[] arr = switch (ordem) {
+                    case "ordenado" -> rv.criarArrayOrdenado(tamanho);
+                    case "invertido" -> rv.criarArrayInvertido(tamanho);
+                    default -> rv.criarArrayAleatorio(tamanho);
+                };
+                if (merge) {
+                    rv.ordenarMerge(arr, arr.length);
+                } else {
+                    rv.ordenarBubble(arr);
+                }
+            });
+
+            sb.append("\n").append(merge ? "Merge" : "Bubble")
+              .append(" sort vetor ").append(ordem)
+              .append(" (").append(tamanho).append("): ")
+              .append(tempo).append("ns");
+        }
+        return sb.toString();
+    }
 }
