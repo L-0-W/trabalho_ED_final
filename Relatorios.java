@@ -137,4 +137,48 @@ public class Relatorios {
         }
         return sb.toString();
     }
+
+    private String temposBuscaAVL(int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+        String[] ordens = {"ordenado", "invertido", "aleatorio"};
+        
+        for (String ordem : ordens) {
+            for (int tamanho : TAMANHOS) {
+                AVL avl = new AVL();
+                if ("ordenado".equals(ordem)) {
+                    for (int i = 0; i < tamanho; i++) {
+                        avl.adicionar(i);
+                    }
+                } else if ("invertido".equals(ordem)) {
+                    for (int i = 0; i < tamanho; i++) {
+                        avl.adicionar(tamanho - i);
+                    }
+                } else {
+                    Random r = new Random();
+                    for (int i = 0; i < tamanho; i++) {
+                        avl.adicionar(r.nextInt(tamanho + 1));
+                    }
+                }
+                
+                long primeiro = medirMediaNano(repeticoes, () -> avl.buscar(0));
+                long ultimo = medirMediaNano(repeticoes, () -> avl.buscar(tamanho - 1));
+                long meio = medirMediaNano(repeticoes, () -> avl.buscar(tamanho / 2));
+                long aleatorio = medirMediaNano(repeticoes, () -> {
+                    Random r = new Random();
+                    avl.buscar(r.nextInt(tamanho));
+                    avl.buscar(r.nextInt(tamanho));
+                    avl.buscar(r.nextInt(tamanho));
+                });
+                long inexistente = medirMediaNano(repeticoes, () -> avl.buscar(-1));
+
+                sb.append("\nBusca AVL ").append(ordem).append(" (").append(tamanho).append(")")
+                  .append(" primeiro: ").append(primeiro).append("ns")
+                  .append(" | ultimo: ").append(ultimo).append("ns")
+                  .append(" | meio: ").append(meio).append("ns")
+                  .append(" | 3 aleatorios: ").append(aleatorio).append("ns")
+                  .append(" | inexistente: ").append(inexistente).append("ns");
+            }
+        }
+        return sb.toString();
+    }
 }
