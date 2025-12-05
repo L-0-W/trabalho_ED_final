@@ -32,6 +32,61 @@ public class RelatorioVetor {
 
         return;
     }
+
+    public void relatorioVetorBuscaPrimeiro(int array[]) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == array[0]) {
+                break;
+            }
+        }
+    }
+
+    public void relatorioVetorBuscaUltimo(int array[]) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == array[array.length - 1]) {
+                break;
+            }
+        }
+    }
+
+    public void relatorioVetorBuscaMeio(int array[]) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == array[array.length / 2]) {
+                break;
+            }
+        }
+    }
+
+    public void relatorioVetorBuscaAleatorio(int array[]) {
+        Random rand = new Random();
+        int achouQnt = 0;
+
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == array[rand.nextInt(array.length - 1)]) {
+                achouQnt++;
+            }
+
+            if (array[i] == array[rand.nextInt(array.length - 1)]) {
+                achouQnt++;
+            }
+
+            if (array[i] == array[rand.nextInt(array.length - 1)]) {
+                achouQnt++;
+            }
+
+            if (achouQnt == 3) {
+                break;
+            }
+        }
+    }
+
+    public void relatorioVetorBuscaInexistente(int array[]) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == 999999999) {
+                break;
+            }
+        }
+    }
     
     public int[] criarArrayOrdenado(int QUANTIDADE_NUMEROS){
       
