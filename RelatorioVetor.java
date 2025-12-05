@@ -2,6 +2,37 @@ import java.util.Random;
 
 public class RelatorioVetor {
     
+    public void relatorioVetorInsercaoOrdenado(int QUANTIDADE_NUMEROS) {
+        int array[] = new int[QUANTIDADE_NUMEROS];
+
+        for (int i = 0; i < QUANTIDADE_NUMEROS; i++) {
+            array[i] = i;
+        }
+
+        return;
+    }
+
+    public void relatorioVetorInsercaoInvertido(int QUANTIDADE_NUMEROS) {
+        int array[] = new int[QUANTIDADE_NUMEROS];
+
+        for (int i = 0; i < QUANTIDADE_NUMEROS; i++) {
+            array[i] = QUANTIDADE_NUMEROS - i;
+        }
+
+        return;
+    }
+
+    public void relatorioVetorInsercaoAleatorio(int QUANTIDADE_NUMEROS) {
+        Random rand = new Random();  
+        int array[] = new int[QUANTIDADE_NUMEROS];
+
+        for (int i = 0; i < QUANTIDADE_NUMEROS; i++) {
+            array[i] = rand.nextInt((QUANTIDADE_NUMEROS - 0) + 1 - 0);
+        }
+
+        return;
+    }
+    
     public int[] criarArrayOrdenado(int QUANTIDADE_NUMEROS){
       
       int array[] = new int[QUANTIDADE_NUMEROS];
