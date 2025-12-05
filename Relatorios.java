@@ -181,4 +181,30 @@ public class Relatorios {
         }
         return sb.toString();
     }
+
+    private String temposInsercaoArvoreB(String ordem, int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+        for (int tamanho : TAMANHOS) {
+            long tempo = medirMediaNano(repeticoes, () -> {
+                ArvoreB ab = new ArvoreB();
+                if ("ordenado".equals(ordem)) {
+                    for (int i = 0; i < tamanho; i++) {
+                        ab.inserir(i);
+                    }
+                } else if ("invertido".equals(ordem)) {
+                    for (int i = 0; i < tamanho; i++) {
+                        ab.inserir(tamanho - i);
+                    }
+                } else {
+                    Random r = new Random();
+                    for (int i = 0; i < tamanho; i++) {
+                        ab.inserir(r.nextInt(tamanho + 1));
+                    }
+                }
+            });
+            sb.append("\nInserção ABB ").append(ordem).append(" (")
+              .append(tamanho).append("): ").append(tempo).append("ns");
+        }
+        return sb.toString();
+    }
 }
