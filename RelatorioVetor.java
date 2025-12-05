@@ -123,6 +123,121 @@ public class RelatorioVetor {
       return array;
     }
 
+    public void relatorioVetorBuscaBinariaPrimeiro(int array[], int alvo) {
+        int inicio = 0;
+        int fim = array.length - 1;
+
+        while (inicio <= fim) {
+            int meio = inicio + (fim - inicio) / 2;
+
+            if (array[meio] == alvo) {
+                break;
+            }
+
+            if (array[meio] < alvo) {
+                inicio = meio + 1;
+            } else {
+                fim = meio - 1;
+            }
+        }
+    }
+
+    public void relatorioVetorBuscaBinariaUltimo(int array[], int alvo) {
+        int inicio = 0;
+        int fim = array.length - 1;
+
+        while (inicio <= fim) {
+            int meio = inicio + (fim - inicio) / 2;
+
+            if (array[meio] == alvo) {
+                break;
+            }
+
+            if (array[meio] < alvo) {
+                inicio = meio + 1;
+            } else {
+                fim = meio - 1;
+            }
+        }
+    }
+
+    public void relatorioVetorBuscaBinariaMeio(int array[], int alvo) {
+       int inicio = 0;
+       int fim = array.length - 1;
+
+       while(inicio <= fim){
+           int meio = inicio + (fim - inicio) / 2;
+
+           if (array[meio] == alvo){
+             break;
+           }
+
+           if (array[meio] < alvo){
+             inicio = meio + 1;
+           } else {
+             fim = meio - 1;
+           }
+       }
+    }
+
+    public void relatorioVetorBuscaBinariaAleatorio(int array[]) {
+        Random rand = new Random();
+
+        int achouQnt = 0;
+        int inicio = 0;
+        int fim = array.length - 1;
+        
+        int alvo[] = new int[3];
+
+        for (int i = 0; i < 3; i++){
+          alvo[i] = rand.nextInt(array.length - 1);
+        }
+
+        while(inicio <= fim){
+          int meio = inicio + (fim - inicio) / 2;
+
+          if (achouQnt == 2){
+            break;
+          }
+
+          if (array[meio] == alvo[achouQnt]){
+            inicio = 0;
+            fim = array.length - 1;
+
+            achouQnt++;
+
+            continue;
+          }
+
+          if (array[meio] < alvo[achouQnt]){
+            inicio = meio + 1;
+          } else {
+            fim = meio - 1;
+          }
+
+        }
+       
+    }
+
+    public void relatorioVetorBuscaBinariaInexistente(int array[], int alvo) {
+        int inicio = 0;
+        int fim = array.length - 1;
+
+        while(inicio <= fim){
+          int meio = inicio + (fim - inicio) / 2;
+
+          if (array[meio] == alvo){
+            break;
+          }
+
+          if (array[meio] < alvo){
+            inicio = meio + 1;
+          } else {
+            fim = meio - 1;
+          }
+        }
+    }
+
     public void ordenarBubble(int[] arr) {
         int n = arr.length;
         boolean trocou;
