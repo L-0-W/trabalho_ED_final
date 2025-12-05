@@ -251,4 +251,47 @@ public class Relatorios {
         }
         return sb.toString();
     }
+
+    public String fazerRelatoriosCompletos(int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("--- Inserção Vetor ---");
+        sb.append(temposInsercaoVetor("ordenado", null, repeticoes));
+        sb.append(temposInsercaoVetor("invertido", null, repeticoes));
+        sb.append(temposInsercaoVetor("aleatorio", null, repeticoes));
+
+        sb.append("\n--- Busca Sequencial Vetor ---");
+        sb.append(temposBuscaSequencialVetor(repeticoes));
+
+        sb.append("\n--- Busca Binária Vetor (apenas ordenado) ---");
+        sb.append(temposBuscaBinariaVetor(repeticoes));
+
+        sb.append("\n--- Ordenação Bubble ---");
+        sb.append(temposOrdenacao("ordenado", false, repeticoes));
+        sb.append(temposOrdenacao("aleatorio", false, repeticoes));
+        sb.append(temposOrdenacao("invertido", false, repeticoes));
+
+        sb.append("\n--- Ordenação Merge ---");
+        sb.append(temposOrdenacao("ordenado", true, repeticoes));
+        sb.append(temposOrdenacao("aleatorio", true, repeticoes));
+        sb.append(temposOrdenacao("invertido", true, repeticoes));
+
+        sb.append("\n--- Inserção AVL ---");
+        sb.append(temposInsercaoAVL("ordenado", repeticoes));
+        sb.append(temposInsercaoAVL("aleatorio", repeticoes));
+        sb.append(temposInsercaoAVL("invertido", repeticoes));
+
+        sb.append("\n--- Busca AVL ---");
+        sb.append(temposBuscaAVL(repeticoes));
+
+        sb.append("\n--- Inserção ABB (ArvoreB.java) ---");
+        sb.append(temposInsercaoArvoreB("ordenado", repeticoes));
+        sb.append(temposInsercaoArvoreB("aleatorio", repeticoes));
+        sb.append(temposInsercaoArvoreB("invertido", repeticoes));
+
+        sb.append("\n--- Busca ABB (ArvoreB.java) ---");
+        sb.append(temposBuscaArvoreB(repeticoes));
+
+        return sb.toString();
+    }
 }
