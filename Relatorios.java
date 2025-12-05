@@ -33,4 +33,56 @@ public class Relatorios {
         }
         return sb.toString();
     }
+
+    private String temposBuscaSequencialVetor(int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+        RelatorioVetor rv = new RelatorioVetor();
+        String[] ordens = {"ordenado", "invertido", "aleatorio"};
+
+        for (String ordem : ordens) {
+            for (int tamanho : TAMANHOS) {
+                int[] array = switch (ordem) {
+                    case "ordenado" -> rv.criarArrayOrdenado(tamanho);
+                    case "invertido" -> rv.criarArrayInvertido(tamanho);
+                    default -> rv.criarArrayAleatorio(tamanho);
+                };
+
+                long primeiro = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaPrimeiro(array));
+                long ultimo = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaUltimo(array));
+                long meio = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaMeio(array));
+                long aleatorios = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaAleatorio(array));
+                long inexistente = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaInexistente(array));
+
+                sb.append("\nBusca seq vetor ").append(ordem).append(" (").append(tamanho).append(")")
+                  .append(" primeiro: ").append(primeiro).append("ns")
+                  .append(" | ultimo: ").append(ultimo).append("ns")
+                  .append(" | meio: ").append(meio).append("ns")
+                  .append(" | 3 aleatorios: ").append(aleatorios).append("ns")
+                  .append(" | inexistente: ").append(inexistente).append("ns");
+            }
+        }
+        return sb.toString();
+    }
+
+    private String temposBuscaBinariaVetor(int repeticoes) {
+        StringBuilder sb = new StringBuilder();
+        RelatorioVetor rv = new RelatorioVetor();
+
+        for (int tamanho : TAMANHOS) {
+            int[] array = rv.criarArrayOrdenado(tamanho);
+            long primeiro = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaBinariaPrimeiro(array, array[0]));
+            long ultimo = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaBinariaUltimo(array, array[array.length - 1]));
+            long meio = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaBinariaMeio(array, array[array.length / 2]));
+            long aleatorio = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaBinariaAleatorio(array));
+            long inexistente = medirMediaNano(repeticoes, () -> rv.relatorioVetorBuscaBinariaInexistente(array, -1));
+
+            sb.append("\nBusca binária vetor ordenado (").append(tamanho).append(")")
+              .append(" primeiro: ").append(primeiro).append("ns")
+              .append(" | ultimo: ").append(ultimo).append("ns")
+              .append(" | meio: ").append(meio).append("ns")
+              .append(" | 3 aleatorios: ").append(aleatorio).append("ns")
+              .append(" | inexistente: ").append(inexistente).append("ns");
+        }
+        return sb.toString();
+    }
 }
